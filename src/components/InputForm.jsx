@@ -15,7 +15,7 @@ function InputForm() {
         setSuccess("");
         let endPoint=(isSignUp) ?"register":"signin"
 
-        await axios.post(`http://localhost:5000/user/${endPoint}`, { email, password })
+        await axios.post(`https://backend-food-app-with-walla.onrender.com/user/${endPoint}`, { email, password })
         .then((response) => {
 
             localStorage.setItem("token", response.data.token);

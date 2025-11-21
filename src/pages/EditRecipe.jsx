@@ -13,7 +13,7 @@ function EditRecipe() {
 
     useEffect(() => {
     const getRecipe = async () => {
-       await axios.get(`http://localhost:5000/recipe/${id}`)
+       await axios.get(`https://backend-food-app-with-walla.onrender.com/recipe/${id}`)
        .then(response=>{
         let res = response.data;
         setRecipe({
@@ -53,7 +53,7 @@ function EditRecipe() {
                 formData.append('coverImage', recipe.coverImage);
             }
              console.log('Sending recipe data:', recipe);
-             await axios.put(`http://localhost:5000/recipe/${id}`,formData,{
+             await axios.put(`https://backend-food-app-with-walla.onrender.com/recipe/${id}`,formData,{
                 headers:{
                     'Content-Type': 'multipart/form-data',
                     'Authorization': `Bearer ${localStorage.getItem("token")}`
